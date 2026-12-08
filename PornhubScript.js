@@ -103,6 +103,12 @@ source.enable = function (conf, settings, savedStateStr) {
 			log("Failed to parse saved state: " + e);
 		}
 	}
+
+	try {
+		refreshSession();
+	} catch (e) {
+		log("Initial refreshSession warning: " + e);
+	}
 };
 
 source.saveState = function () {
@@ -1825,7 +1831,8 @@ function getVideoPager(path, params, page) {
 
 function getVideos(html, ulId) {
 	let node = domParser.parseFromString(html, "text/html");
-	var ulElement = node.getElementById(ulId);
+	var ulElement = ulId ? node.getElementById(ulId) : null;
+	var scope = ulElement || node;
 
 	var pagingIndicationElement = node.getElementsByClassName("showingCounter")[0];
 	if (pagingIndicationElement !== undefined && pagingIndicationElement !== null) {
@@ -1847,50 +1854,50 @@ function getVideos(html, ulId) {
 		hasNextPage = !!nextHref;
 	}
 
-	if (ulElement) {
-		const liElements = ulElement.querySelectorAll("li.pcVideoListItem");
-		log(`getVideos found ${liElements.length} li elements`);
+	const liElements = scope.querySelectorAll("li.pcVideoListItem");
+	log(`getVideos found ${liElements.length} li elements (container #${ulId || "document"} matched=${Boolean(ulElement)})`);
 
-		liElements.forEach(function (li) {
-			const videoId = li.getAttribute("data-video-id");
-			if (videoId && !isNaN(videoId)) {
-				const aElement = li.querySelector('a.js-linkVideoThumb');
-				if (aElement) {
-					const videoUrl = URL_BASE + aElement.getAttribute('href');
-					const imgElement = aElement.querySelector('img');
-					if (imgElement) {
-						const thumbnailUrl = imageUrl(imgElement);
-						const title = imgElement.getAttribute("alt") || imgElement.getAttribute("data-title") || aElement.getAttribute("data-title");
-						if (!isAllowedGayMaleVideo(title, videoUrl)) return;
+	liElements.forEach(function (li) {
+		const videoId = li.getAttribute("data-video-id");
+		if (videoId && !isNaN(videoId)) {
+			const aElement = li.querySelector('a.js-linkVideoThumb, a[href*="view_video.php"]');
+			if (aElement) {
+				const rawHref = aElement.getAttribute('href') || "";
+				const videoUrl = rawHref.startsWith("http") ? rawHref : URL_BASE + rawHref;
+				const imgElement = li.querySelector('img');
+				if (imgElement) {
+					const thumbnailUrl = imageUrl(imgElement);
+					const title = imgElement.getAttribute("alt") || imgElement.getAttribute("data-title") || aElement.getAttribute("data-title") || aElement.getAttribute("title");
+					if (!isAllowedGayMaleVideo(title, videoUrl)) return;
 
-						const durationVar = aElement.querySelector(".duration");
-						const durationStr = durationVar ? durationVar.textContent.trim() : "0:00";
-						const duration = parseDuration(durationStr);
-						const viewsSpan = li.querySelector(".views var");
-						const viewsStr = viewsSpan ? viewsSpan.textContent.trim() : "0";
-						const views = parseNumberSuffix(viewsStr);
+					const durationVar = li.querySelector(".duration, var.duration");
+					const durationStr = durationVar ? durationVar.textContent.trim() : "0:00";
+					const duration = parseDuration(durationStr);
+					const viewsSpan = li.querySelector(".views var, .views");
+					const viewsStr = viewsSpan ? viewsSpan.textContent.trim() : "0";
+					const views = parseNumberSuffix(viewsStr);
 
-						const authorLink = li.querySelector(".usernameWrap a");
-						let authorInfo = { channel: "", authorName: "" };
-						if (authorLink) {
-							authorInfo.channel = URL_BASE + authorLink.getAttribute("href");
-							authorInfo.authorName = authorLink.textContent.trim();
-						}
-
-						resultArray.push({
-							id: videoId,
-							videoUrl: videoUrl,
-							title: title,
-							thumbnailUrl: thumbnailUrl,
-							duration: duration,
-							authorInfo: authorInfo,
-							views: views
-						});
+					const authorLink = li.querySelector(".usernameWrap a");
+					let authorInfo = { channel: "", authorName: "" };
+					if (authorLink) {
+						const authHref = authorLink.getAttribute("href") || "";
+						authorInfo.channel = authHref.startsWith("http") ? authHref : URL_BASE + authHref;
+						authorInfo.authorName = authorLink.textContent.trim();
 					}
+
+					resultArray.push({
+						id: videoId,
+						videoUrl: videoUrl,
+						title: title,
+						thumbnailUrl: thumbnailUrl,
+						duration: duration,
+						authorInfo: authorInfo,
+						views: views
+					});
 				}
 			}
-		});
-	}
+		}
+	});
 
 	log(resultArray.length + " videos found");
 
