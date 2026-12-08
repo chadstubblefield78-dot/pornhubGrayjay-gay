@@ -1,14 +1,14 @@
 {
-	"name": "PornHub",
-	"description": "Basic PornHub plugin for Grayjay",
-	"author": "mr. X",
+	"name": "PornHub (Gay Male Only)",
+	"description": "Gay-male-only PornHub plugin for Grayjay",
+	"author": "Chad Stubblefield",
 	"authorUrl": "",
-	"platformUrl":"https://www.pornhub.com",
-	
-	"sourceUrl": "https://raw.githubusercontent.com/paaspaas00/pornhubGrayjay/main/PornhubConfig.json",
-	"repositoryUrl": "https://github.com/paaspaas00/pornhubGrayjay/",
-	"scriptUrl": "./PornhubScript.js",
-	"version": 21,
+	"platformUrl": "https://www.pornhub.com",
+
+	"sourceUrl": "https://raw.githubusercontent.com/Kermitropolis2424/pornhubGrayjay-gay/refs/heads/gay-category/PornhubConfig.json",
+	"repositoryUrl": "https://github.com/Kermitropolis2424/pornhubGrayjay-gay",
+	"scriptUrl": "https://raw.githubusercontent.com/Kermitropolis2424/pornhubGrayjay-gay/refs/heads/gay-category/PornhubScript.js",
+	"version": 23,
 
 	"scriptPublicKey": "",
 	"scriptSignature": "",
@@ -22,54 +22,5 @@
 	"allowUrls": [
 		".pornhub.com",
 		".phncdn.com"
-	],
-	"changelog": {
-		"21": [
-			"Accept numeric and textual interaction counters in current video metadata;"
-		],
-		"20": [
-			"Open shared playlist links and expose their available videos;"
-		],
-		"19": [
-			"Encode search parameters and handle searches with no results without an error;"
-		],
-		"18": [
-			"Refresh stale CDN links before playback and preserve media request headers;"
-		],
-		"17": [
-			"Repair comment loading and tolerate current comment identifiers;"
-		],
-		"16": [
-			"Expose declarative browse entries on compatible clients;"
-		],
-		"15": [
-			"Fix filtered search requests;"
-		],
-		"14": [
-			"Limit declarative filters to search;"
-		],
-		"13": [
-			"Declare image request headers for reliable thumbnails;"
-		],
-		"12": [
-			"Add declarative Grayjoy filters;",
-			"Improve lazy thumbnail extraction and paging;"
-		],
-		"11": [
-			"Fix playing videos, isChannelUrl check;",
-			"Fix loading some channels;"
-		],
-		"10": [
-			"Remove invalid Signature;",
-			"Added channel statistics to description (total videos, views, subscribers);",
-			"Implemented dynamic social media link extraction for channels, pornstars, and models;",
-			"Fixed country-specific subdomain handling;",
-			"Fixed author URLs in channel content to show full channel URL instead of username;",
-			"Implemented httpGET wrapper with automatic session management and bot detection bypass;",
-			"Increased retry attempts to 3 with 1-second delay between retries;",
-			"Added content recommendations;",
-			"Implemented shorts tab;",
-			"Fixed autocomplete search suggestions;"
-		]
-	}
+	]
 }
