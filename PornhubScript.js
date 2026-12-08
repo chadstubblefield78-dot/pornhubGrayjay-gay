@@ -5,7 +5,7 @@ const PLATFORM_CLAIMTYPE = 3;
 
 const PLATFORM = "PornHub";
 
-// Terms to filter out so results stay strictly gay male content
+// Exclude straight, female, and trans/shemale/ladyboy terms and paths
 const EXCLUDED_TERMS_REGEX = /\b(straight|hetero|lesbian|milf|cougar|shemale|ladyboy|trans|tranny|tgirl|ts|femboy|sissy|pussy|vagina|clit|squirt|cuckold|solo\s*female|female\s*orgasm|pussy\s*licking|big\s*tits|small\s*tits|bbw)\b/i;
 const EXCLUDED_URL_REGEX = /\/(lesbian|milf|trans|shemale|ladyboy|straight|female)(?:[\/?#_-]|$)/i;
 
